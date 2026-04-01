@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gravity Payments | Internal Referral Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            /* Gravity Brand Colors */
+            --gravity-navy: #003057;
+            --gravity-blue: #00A3E0;
+            --gravity-light-blue: #E6F6FC;
+            --gravity-gray: #707070;
+            --gravity-bg: #F8F9FA;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--gravity-bg);
+            color: var(--gravity-navy);
+        }
+
+        .bg-gravity-navy { background-color: var(--gravity-navy); }
+        .bg-gravity-blue { background-color: var(--gravity-blue); }
+        .text-gravity-navy { color: var(--gravity-navy); }
+        .text-gravity-blue { color: var(--gravity-blue); }
+        .border-gravity-blue { border-color: var(--gravity-blue); }
+        
+        .btn-primary {
+            background-color: var(--gravity-blue);
+            color: white;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #008cc2;
+            transform: translateY(-1px);
+        }
+
+        .input-field {
+            border: 1px solid #D1D5DB;
+            transition: border-color 0.2s, ring 0.2s;
+        }
+
+        .input-field:focus {
+            border-color: var(--gravity-blue);
+            outline: none;
+            ring: 2px solid var(--gravity-light-blue);
+        }
+
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-6">
+
+    <!-- Main Container -->
+    <div id="main-container" class="w-full max-w-xl bg-white rounded-xl shadow-2xl shadow-blue-900/10 overflow-hidden fade-in">
+        
+        <!-- Identity Screen (Formerly Password Screen) -->
+        <div id="auth-screen" class="p-10">
+            <div class="text-center mb-10">
+                <h1 class="text-2xl font-bold text-gravity-navy">Internal Referrals</h1>
+                <p class="text-gray-500 mt-2 font-medium">Please enter your employee email to continue.</p>
+                <div class="h-1 w-12 bg-gravity-blue rounded-full mx-auto mt-4"></div>
+            </div>
+
+            <form id="auth-form" class="space-y-6">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Employee Email</label>
+                    <input type="email" id="email-input" required 
+                        class="input-field w-full px-4 py-4 rounded-lg"
+                        placeholder="yourname@gravitypayments.com">
+                </div>
+                <button type="submit" class="btn-primary w-full font-bold py-4 rounded-lg shadow-lg">
+                    Access Referral Form
+                </button>
+                <p id="email-error" class="text-red-500 text-sm text-center font-medium hidden">Please use a valid @gravitypayments.com email address.</p>
+            </form>
+        </div>
+
+        <!-- Referral Form Screen -->
+        <div id="form-screen" class="hidden">
+            <div class="bg-gravity-navy p-8 text-white">
+                <h1 class="text-xl font-bold">Merchant Referral Form</h1>
+                <p class="text-blue-200 text-sm mt-1 opacity-80">Help businesses grow with better payment solutions.</p>
+            </div>
+            
+            <form id="referral-form" class="p-8 space-y-8">
+                <!-- Section: Employee -->
+                <div>
+                    <h2 class="text-xs font-bold text-gravity-blue uppercase tracking-[0.2em] mb-4">Referrer Information</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-semibold text-gravity-navy mb-1">Your Name</label>
+                            <input type="text" name="employee_name" required 
+                                class="input-field w-full px-4 py-3 rounded-lg bg-gray-50"
+                                placeholder="Full Name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gravity-navy mb-1">Your Email</label>
+                            <input type="email" id="display-email" name="employee_email" readonly
+                                class="input-field w-full px-4 py-3 rounded-lg bg-gray-100 text-gray-500 cursor-not-allowed">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-100"></div>
+
+                <!-- Section: Merchant -->
+                <div class="space-y-5">
+                    <h2 class="text-xs font-bold text-gravity-blue uppercase tracking-[0.2em] mb-4">Merchant Details</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-semibold text-gravity-navy mb-1">Business Name</label>
+                            <input type="text" name="merchant_name" required 
+                                class="input-field w-full px-4 py-3 rounded-lg"
+                                placeholder="The Local Cafe">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gravity-navy mb-1">Industry Type</label>
+                            <select name="business_type" required 
+                                class="input-field w-full px-4 py-3 rounded-lg bg-white">
+                                <option value="" disabled selected>Select Industry</option>
+                                <option value="retail">Retail</option>
+                                <option value="restaurant">Restaurant / F&B</option>
+                                <option value="professional_services">Professional Services</option>
+                                <option value="medical">Medical / Healthcare</option>
+                                <option value="nonprofit">Non-Profit</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gravity-navy mb-1">Contact Name</label>
+                        <input type="text" name="contact_name" required 
+                            class="input-field w-full px-4 py-3 rounded-lg"
+                            placeholder="Who did you speak with?">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gravity-navy mb-3">Is this person the business owner?</label>
+                        <div class="flex items-center space-x-6">
+                            <label class="flex items-center space-x-2 cursor-pointer group">
+                                <input type="radio" name="is_owner" value="yes" class="w-4 h-4 text-gravity-blue focus:ring-gravity-blue">
+                                <span class="text-sm text-gray-700 group-hover:text-gravity-blue transition-colors">Yes</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer group">
+                                <input type="radio" name="is_owner" value="no" class="w-4 h-4 text-gravity-blue focus:ring-gravity-blue">
+                                <span class="text-sm text-gray-700 group-hover:text-gravity-blue transition-colors">No</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer group">
+                                <input type="radio" name="is_owner" value="unknown" class="w-4 h-4 text-gravity-blue focus:ring-gravity-blue" checked>
+                                <span class="text-sm text-gray-700 group-hover:text-gravity-blue transition-colors">Not Sure</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-semibold text-gravity-navy mb-1">Contact Email</label>
+                            <input type="email" name="contact_email" 
+                                class="input-field w-full px-4 py-3 rounded-lg"
+                                placeholder="merchant@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gravity-navy mb-1">Contact Phone</label>
+                            <input type="tel" name="contact_phone" 
+                                class="input-field w-full px-4 py-3 rounded-lg"
+                                placeholder="555-0123">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gravity-navy mb-1">Additional Notes</label>
+                        <p class="text-[11px] text-gravity-gray mb-2 italic">Consider: What challenges did they mention? Current processor? General vibe?</p>
+                        <textarea name="notes" rows="4" 
+                            class="input-field w-full px-4 py-3 rounded-lg text-sm"
+                            placeholder="e.g. They mentioned their current rates feel too high and they hate their terminal's speed..."></textarea>
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" 
+                        class="btn-primary w-full font-bold py-4 rounded-lg shadow-lg hover:shadow-blue-500/20">
+                        Submit Internal Referral
+                    </button>
+                    <p class="text-center text-[10px] text-gray-400 mt-4 uppercase tracking-widest font-medium">Confidential Internal Document</p>
+                </div>
+            </form>
+        </div>
+
+        <!-- Success Message -->
+        <div id="success-screen" class="hidden p-12 text-center">
+            <div class="inline-flex items-center justify-center w-20 h-20 bg-green-50 rounded-full mb-6">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-green-500" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <h1 class="text-2xl font-bold text-gravity-navy">Success!</h1>
+            <p class="text-gray-500 mt-3 mb-10 leading-relaxed">The referral has been logged. Our sales team will follow up within 24-48 hours. Thank you for your contribution!</p>
+            <button onclick="resetForm()" class="text-gravity-blue font-bold hover:text-gravity-navy transition-colors text-sm underline underline-offset-4">
+                Submit Another Merchant
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const authScreen = document.getElementById('auth-screen');
+        const formScreen = document.getElementById('form-screen');
+        const successScreen = document.getElementById('success-screen');
+        const authForm = document.getElementById('auth-form');
+        const referralForm = document.getElementById('referral-form');
+        const emailInput = document.getElementById('email-input');
+        const displayEmail = document.getElementById('display-email');
+        const emailError = document.getElementById('email-error');
+
+        authForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = emailInput.value.toLowerCase().trim();
+            
+            // Validate that the email ends with @gravitypayments.com
+            if (email.endsWith('@gravitypayments.com')) {
+                authScreen.classList.add('hidden');
+                formScreen.classList.remove('hidden');
+                emailError.classList.add('hidden');
+                
+                // Pre-fill the email in the form
+                displayEmail.value = email;
+                
+                window.scrollTo(0,0);
+            } else {
+                emailError.classList.remove('hidden');
+                emailInput.classList.add('border-red-500');
+            }
+        });
+
+        referralForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(referralForm);
+            const data = Object.fromEntries(formData.entries());
+            
+            // Log submission
+            console.log('Referral Submitted:', data);
+
+            formScreen.classList.add('hidden');
+            successScreen.classList.remove('hidden');
+            window.scrollTo(0,0);
+        });
+
+        function resetForm() {
+            referralForm.reset();
+            // Re-populate the email since they are still in the same session
+            displayEmail.value = emailInput.value;
+            successScreen.classList.add('hidden');
+            formScreen.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
